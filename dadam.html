@@ -1,0 +1,400 @@
+﻿<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qadrli Dadajonimga — O‘g‘lingiz Akobirdan</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      overflow-x: hidden;
+      background: radial-gradient(circle at top, #182848 0%, #0d1629 55%, #060a14 100%);
+      color: #f8fafc;
+    }
+
+    /* Orqa fondagi erkakcha oltin va ko'k zarralar */
+    .fon {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .zarra {
+      position: absolute;
+      bottom: -45px;
+      animation: kotarilish linear infinite;
+      opacity: 0;
+    }
+
+    @keyframes kotarilish {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.75; }
+      100% { transform: translateY(-110vh) scale(1.15) rotate(20deg); opacity: 0; }
+    }
+
+    .karta {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 490px;
+      background: rgba(15, 25, 46, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(212, 175, 55, 0.35);
+      border-radius: 26px;
+      padding: 28px 24px;
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.7), inset 0 0 25px rgba(212, 175, 55, 0.08);
+      text-align: center;
+      animation: paydoBolish 0.7s ease;
+    }
+
+    @keyframes paydoBolish {
+      from { opacity: 0; transform: translateY(25px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .yorliq {
+      display: inline-block;
+      background: linear-gradient(135deg, #d4af37, #aa771c);
+      color: #090d16;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.35);
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 26px;
+      background: linear-gradient(to right, #ffffff, #f3d078);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .kirish-matn {
+      margin: 0 0 22px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .bolim {
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #f3d078;
+      margin-bottom: 8px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 74px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(212, 175, 55, 0.3);
+      background: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      resize: none;
+      transition: border-color 0.25s, background 0.25s;
+    }
+
+    textarea::placeholder {
+      color: rgba(203, 213, 225, 0.5);
+    }
+
+    textarea:focus {
+      border-color: #d4af37;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .tugmalar-seti {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .kayfiyat-btn {
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.05);
+      color: #e2e8f0;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .kayfiyat-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(212, 175, 55, 0.15);
+      border-color: rgba(212, 175, 55, 0.5);
+    }
+
+    .kayfiyat-btn.faol {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      border-color: #f3d078;
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
+      transform: scale(1.02);
+    }
+
+    .asosiy-tugma {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #d4af37, #b8860b);
+      color: #090d16;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(212, 175, 55, 0.35);
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+
+    .asosiy-tugma:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    /* Natija xati */
+    .xat-quti {
+      display: none;
+      margin-top: 22px;
+      padding: 20px 18px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #16223b, #0f172a);
+      border: 1.5px solid #d4af37;
+      color: #f1f5f9;
+      text-align: left;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      animation: xatOchilishi 0.55s ease;
+    }
+
+    @keyframes xatOchilishi {
+      from { opacity: 0; transform: scale(0.92) translateY(15px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .xat-tepa {
+      font-size: 12px;
+      font-weight: 800;
+      color: #f3d078;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    .xat-quti h2 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      color: #ffffff;
+    }
+
+    .xat-quti p {
+      margin: 0 0 12px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    .syurpriz-btn {
+      display: none;
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border: 1px solid #f3d078;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1d4ed8, #1e40af);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .syurpriz-matn {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: #fde68a;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .imzo {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(212, 175, 55, 0.4);
+      text-align: right;
+      font-weight: 700;
+      color: #f3d078;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="fon" id="fon"></div>
+
+  <div class="karta">
+    <div class="yorliq">👑 O‘g‘lingiz Akobirdan maxsus sahifa 👑</div>
+    <h1>Assalomu alaykum, Dadajon! 🛡️</h1>
+    <p class="kirish-matn">
+      O‘g‘lingiz <b>Akobir</b> bu sahifani sizning ahvolingizni so‘rash, kuningiz qanday o‘tganini bilish va sizga kuch-quvvat tilash uchun tayyorladi.
+    </p>
+
+    <div class="bolim">
+      <label for="kun">Ishlaringiz va kunlaringiz qanday o‘tyapti, dadajon?</label>
+      <textarea id="kun" placeholder="Bugungi kun haqida qisqacha yozing..."></textarea>
+    </div>
+
+    <div class="bolim">
+      <label>Hozir kayfiyatingiz qanday?</label>
+      <div class="tugmalar-seti">
+        <button type="button" class="kayfiyat-btn faol" data-holat="zor">💪 Zo‘r va tetik!</button>
+        <button type="button" class="kayfiyat-btn" data-holat="tinch">🤝 Tinch va barakali</button>
+        <button type="button" class="kayfiyat-btn" data-holat="charchagan">☕ Ishdan biroz charchadim</button>
+        <button type="button" class="kayfiyat-btn" data-holat="yomon">⚡ Biroz kayfiyatim yo‘q</button>
+      </div>
+    </div>
+
+    <button type="button" class="asosiy-tugma" id="ochishBtn">O‘g‘lingiz Akobirning xatini ochish 📜</button>
+
+    <div class="xat-quti" id="xatQuti">
+      <div class="xat-tepa">Akobir o‘g‘lingiz shunday dedi:</div>
+      <h2 id="xatSarlavha"></h2>
+      <p id="xatKun"></p>
+      <p id="xatGap"></p>
+
+      <button type="button" class="syurpriz-btn" id="syurprizBtn">🔥 Akobir o‘g‘lingizdan kuch beruvchi gapni ochish</button>
+      <div class="syurpriz-matn" id="syurprizMatn"></div>
+
+      <div class="imzo">Siz bilan doim faxrlanuvchi o‘g‘lingiz: Akobir 🤝</div>
+    </div>
+  </div>
+
+  <script>
+    // Orqa fonda erkakcha belgilar (toj, qalqon, yulduz, olmos)
+    const belgilar = ["👑", "🛡️", "⭐", "💎", "🔥", "⚡"];
+    const fon = document.getElementById("fon");
+    for (let i = 0; i < 22; i++) {
+      const el = document.createElement("span");
+      el.className = "zarra";
+      el.textContent = belgilar[i % belgilar.length];
+      el.style.left = Math.random() * 100 + "%";
+      el.style.fontSize = (16 + Math.random() * 16) + "px";
+      el.style.animationDuration = (6 + Math.random() * 8) + "s";
+      el.style.animationDelay = (Math.random() * 5) + "s";
+      fon.appendChild(el);
+    }
+
+    // Tugmalarni tanlash
+    let holat = "zor";
+    const tugmalar = document.querySelectorAll(".kayfiyat-btn");
+    tugmalar.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tugmalar.forEach(b => b.classList.remove("faol"));
+        btn.classList.add("faol");
+        holat = btn.dataset.holat;
+      });
+    });
+
+    // Oltin yulduzlar yomg'iri
+    function oltinYomgiri() {
+      for (let i = 0; i < 18; i++) {
+        const y = document.createElement("span");
+        y.className = "zarra";
+        y.textContent = ["👑", "⭐", "🔥", "💎"][i % 4];
+        y.style.left = (10 + Math.random() * 80) + "%";
+        y.style.fontSize = "24px";
+        y.style.animationDuration = "3.5s";
+        fon.appendChild(y);
+        setTimeout(() => y.remove(), 3600);
+      }
+    }
+
+    // Xatni ochish
+    document.getElementById("ochishBtn").addEventListener("click", () => {
+      const kunMatn = document.getElementById("kun").value.trim();
+      const xatQuti = document.getElementById("xatQuti");
+      const sarlavha = document.getElementById("xatSarlavha");
+      const xatKun = document.getElementById("xatKun");
+      const xatGap = document.getElementById("xatGap");
+      const syurprizBtn = document.getElementById("syurprizBtn");
+      const syurprizMatn = document.getElementById("syurprizMatn");
+
+      syurprizMatn.style.display = "none";
+
+      if (kunMatn) {
+        xatKun.textContent = `«Kuningiz haqida: "${kunMatn}" deb yozibsiz. Sizning har bir mehnatingiz biz uchun juda qadrli, dadajon!»`;
+      } else {
+        xatKun.textContent = "«Oilamiz uchun qilayotgan har bir mehnatingiz va harakatingiz uchun sizdan cheksiz minnatdorman, dadajon!»";
+      }
+
+      if (holat === "zor") {
+        sarlavha.textContent = "«Dadajon, doim shunday kuchli va tetik bo‘ling!» 💪";
+        xatGap.textContent = "«Siz bizning tog‘imiz va suyanchig‘imizsiz! Ishlaringizga doim omad, topganingizga baraka, tanangizga esa sog‘lik tilayman!»";
+        syurprizBtn.style.display = "none";
+      } else if (holat === "tinch") {
+        sarlavha.textContent = "«Xonadonimizning fayzi va ustuni o‘zingizsiz!» 🛡️";
+        xatGap.textContent = "«Siz bor ekansiz, biz doim xotirjammiz. Alloh umringizni ziyoda, rizqingizni keng qilsin, qadrli dadajon!»";
+        syurprizBtn.style.display = "none";
+      } else if (holat === "charchagan") {
+        sarlavha.textContent = "«Dadajon, bugun ko‘p mehnat qilibsiz — biroz dam oling!» ☕";
+        xatGap.textContent = "«Bizni deb tinim bilmay ishlaysiz. Endi biroz nafas rostlang, yaxshi dam oling. O‘g‘lingiz Akobir siz bilan har doim faxrlanadi!»";
+        syurprizBtn.style.display = "inline-block";
+      } else {
+        sarlavha.textContent = "«Dadajon, hech narsadan siqilmang — o‘g‘lingiz Akobir yoningizda!» 🔥";
+        xatGap.textContent = "«Har qanday qiyinchilik o‘tkinchi, lekin sizning mardligingiz va sabringiz hamma narsani yengadi! Siz biz uchun dunyodagi eng zo‘r otasiz!»";
+        syurprizBtn.style.display = "inline-block";
+      }
+
+      xatQuti.style.display = "block";
+      oltinYomgiri();
+      xatQuti.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    // Syurpriz tugmasi bosilganda
+    const tilaklar = [
+      "👑 Akobir o‘g‘lingiz aytdi: «Men katta bo‘lib, sizning barcha orzularingizni ushalishiga sababchi bo‘laman, dadajon!»",
+      "⚡ Kichkina hazil: Dadajon, bilasizmi nega uydagi Wi-Fi eng yaxshi ishlaydi? Chunki u ham sizning savlatizdan hayiqib turadi! 😄",
+      "🛡️ Akobirning so‘zi: «Siz mening hayotdagi eng birinchi ustozim va qahramonimsiz! Sog‘-salomat bo‘ling!»"
+    ];
+    let indeks = 0;
+
+    document.getElementById("syurprizBtn").addEventListener("click", () => {
+      const quti = document.getElementById("syurprizMatn");
+      quti.textContent = tilaklar[indeks % tilaklar.length];
+      indeks++;
+      quti.style.display = "block";
+      oltinYomgiri();
+    });
+  </script>
+</body>
+</html>
